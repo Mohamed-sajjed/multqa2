@@ -1,0 +1,32 @@
+[build]
+  # لا حاجة لأمر بناء؛ الموقع عبارة عن ملفات ثابتة داخل public/
+  publish = "public"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+# ملاحظة: مسارات /api/* و /uploads/* لا تحتاج [[redirects]] هنا لأن كل
+# دالة تعرّف مسارها بنفسها عبر "export const config = { path: ... }"
+# داخل ملفها (راجع netlify/functions/api.mjs و uploads.mjs).
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# صفحة 404 مخصّصة (اختياري): أي مسار غير معروف يعرض الصفحة الرئيسية
+# بدلًا من صفحة Netlify الافتراضية، لأن الموقع صفحة واحدة (SPA-like)
+# تعتمد على الأقسام الداخلية (#activities, #centers ...) وليس على مسارات فرعية.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

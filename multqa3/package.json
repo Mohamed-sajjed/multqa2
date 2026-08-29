@@ -1,0 +1,17 @@
+{
+  "name": "multaqa-alilm-cultural-foundation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "موقع مؤسسة ملتقى العلم والثقافية مع لوحة إدارة محلية.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "netlify:dev": "netlify dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.0"
+  }
+}

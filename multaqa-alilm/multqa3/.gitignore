@@ -1,0 +1,7 @@
+data/content.json
+data/admin.json
+data/uploads/*
+!data/uploads/.gitkeep
+.DS_Store
+node_modules/
+.netlify/
